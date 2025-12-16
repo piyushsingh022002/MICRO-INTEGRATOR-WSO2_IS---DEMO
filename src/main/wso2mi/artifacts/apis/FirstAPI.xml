@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/firstapi" name="FirstAPI" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="GET" uri-template="/">
+        <inSequence>
+            <payloadFactory media-type="json" template-type="default">
+                <format>{
+                    "greetings":"Hey,Piyush - This is my first API !!"
+                    }
+</format>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+        </faultSequence>
+    </resource>
+    <resource methods="POST" uri-template="/login">
+        <inSequence>
+            <log category="INFO" logMessageID="false" logFullPayload="false">
+                <message>Received Login Request</message>
+            </log>
+            <filter xpath="${json-eval($.name) = 'Piyush Singh' and json-eval($.password) = '12345'
+}">
+                <then>
+                    <payloadFactory media-type="json" template-type="default">
+                        <format>{ "message": "Login Successful" }
+</format>
+                    </payloadFactory>
+                </then>
+                <else>
+                    <payloadFactory media-type="json" template-type="default">
+                        <format>{ "message": "Invalid Credentials" }
+</format>
+                    </payloadFactory>
+                </else>
+            </filter>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+        </faultSequence>
+    </resource>
+</api>
